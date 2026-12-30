@@ -14,6 +14,7 @@ import {db} from './db.js';
 
 const distDir = resolve(fileURLToPath(new URL('../dist', import.meta.url)));
 const port = Number(process.env.PORT) || 5191;
+const MAX_BOOKING_BODY_BYTES = 10 * 1024;
 
 const MIME_TYPES = {
   '.html': 'text/html; charset=utf-8',
@@ -106,7 +107,13 @@ createServer(async (request, response) => {
 
   if (request.method === 'POST' && url.pathname === '/api/bookings') {
     let raw = '';
-    for await (const chunk of request) raw += chunk;
+    let size = 0;
+    // Past the limit, keep reading but store nothing, so the client still gets its answer.
+    for await (const chunk of request) {
+      size += chunk.length;
+      if (size <= MAX_BOOKING_BODY_BYTES) raw += chunk;
+    }
+    if (size > MAX_BOOKING_BODY_BYTES) return send(response, 413, {error: 'Dữ liệu gửi lên quá lớn'});
     let body;
     try {
       body = JSON.parse(raw) || {};
