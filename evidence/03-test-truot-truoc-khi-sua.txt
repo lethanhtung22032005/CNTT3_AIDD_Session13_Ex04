@@ -1,0 +1,88 @@
+▶ Booking body size limit
+  ✖ answers 413 to a body of several MB and stores nothing (112.4995ms)
+  ✖ answers 413 to a body of one byte over the limit and stores nothing (26.4652ms)
+  ✖ counts bytes, not characters (22.4377ms)
+  ✔ still accepts a body exactly at the limit (144.3083ms)
+✖ Booking body size limit (662.6951ms)
+ℹ tests 4
+ℹ suites 1
+ℹ pass 1
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 972.5636
+
+✖ failing tests:
+
+test at tests\body-limit.api.test.js:30:5
+✖ answers 413 to a body of several MB and stores nothing (112.4995ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+      body: {
+  +     ok: true
+  -     error: 'Dữ liệu gửi lên quá lớn'
+      },
+  +   status: 201
+  -   status: 413
+    }
+  
+      at TestContext.<anonymous> (file:///D:/AI%20Driven/Ss13/ex04/app/tests/body-limit.api.test.js:31:14)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Promise.all (index 0)
+      at async Suite.run (node:internal/test_runner/test:1518:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { status: 201, body: { ok: true } },
+    expected: { status: 413, body: { error: 'Dữ liệu gửi lên quá lớn' } },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests\body-limit.api.test.js:30:5
+✖ answers 413 to a body of one byte over the limit and stores nothing (26.4652ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+      body: {
+  +     ok: true
+  -     error: 'Dữ liệu gửi lên quá lớn'
+      },
+  +   status: 201
+  -   status: 413
+    }
+  
+      at TestContext.<anonymous> (file:///D:/AI%20Driven/Ss13/ex04/app/tests/body-limit.api.test.js:31:14)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { status: 201, body: { ok: true } },
+    expected: { status: 413, body: { error: 'Dữ liệu gửi lên quá lớn' } },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests\body-limit.api.test.js:39:3
+✖ counts bytes, not characters (22.4377ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  201 !== 413
+  
+      at TestContext.<anonymous> (file:///D:/AI%20Driven/Ss13/ex04/app/tests/body-limit.api.test.js:43:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 201,
+    expected: 413,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

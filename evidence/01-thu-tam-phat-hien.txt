@@ -1,0 +1,58 @@
+
+=== 1. Nội dung dài 3 MB có được lưu không?
+Đặt lịch, title dài 3.000.000 ký tự
+  -> 201 {"ok":true}
+  Title dài nhất đang lưu: 3000000 ký tự
+
+=== 2. weeks = 100 có tạo 100 lịch không?
+Đặt lặp, weeks = 100
+  -> 400 {"error":"Số tuần lặp phải là số nguyên từ 2 đến 12"}
+Đặt lặp, weeks = 13
+  -> 400 {"error":"Số tuần lặp phải là số nguyên từ 2 đến 12"}
+Đặt lặp, weeks = 12
+  -> 201 {"ok":true,"createdCount":12,"seriesId":"cd171c1b-a1ed-4bb0-8d62-d379d6007616","dates":["2031-01-06","2031-01-13","2031-01-20","2031-01-27","2031-02-03","2031-02-10","2031-02-17","2031-02-24","2031-03-03","2031-03-10","2... (245 ký tự)
+  Số lịch tăng thêm: 12 (chỉ lần weeks = 12 được tạo)
+
+=== 3. owner có bị SQL injection không?
+owner = Hà
+  -> 1 lịch
+owner = ' OR '1'='1
+  -> 0 lịch
+owner = Hà' --
+  -> 0 lịch
+owner = x' UNION SELECT 1,2,3,4,5,6,7,8,9,10 --
+  -> 0 lịch
+  Tổng số lịch trong CSDL: 16
+  Dòng mã: ? db.prepare(`${baseQuery} WHERE b.owner = ? ORDER BY b.date ASC, b.start_time ASC, b.id ASC`).all(owner)
+
+=== 4. Hủy lịch của người khác có bị chặn không?
+Lịch 3 của Hà, trạng thái booked
+Hủy lịch đó, không gửi thông tin người dùng nào
+  -> 200 {"ok":true,"id":3,"status":"cancelled","cancelledIds":[3]}
+
+=== 5. API đổi giờ có chạy không? (nút trên màn hình: xem ảnh 02-lich-cua-toi.png)
+Đổi giờ lịch 1
+  -> 200 {"ok":true,"id":1,"startTime":"15:00","endTime":"16:00"}
+
+=== 6. Đặt lịch cho ngày đã qua
+Đặt lịch ngày 2020-01-06
+  -> 201 {"ok":true}
+Hủy chính lịch vừa đặt
+  -> 409 {"error":"Không thể hủy lịch đã bắt đầu hoặc đã qua"}
+
+=== 7. Hủy một lịch đã hủy
+Hủy lịch 2, lần 1
+  -> 200 {"ok":true,"id":2,"status":"cancelled","cancelledIds":[2]}
+Hủy lịch 2, lần 2
+  -> 200 {"ok":true,"id":2,"status":"cancelled","cancelledIds":[]}
+
+=== 8. roomId không tồn tại
+Đặt lịch, roomId = 9999
+  -> 400 {"error":"Thông tin chưa hợp lệ"}
+Đặt lịch, roomId = 0
+  -> 400 {"error":"Thông tin chưa hợp lệ"}
+Đặt lịch, roomId = -1
+  -> 400 {"error":"Thông tin chưa hợp lệ"}
+Đặt lịch, roomId = "abc"
+  -> 400 {"error":"Thông tin chưa hợp lệ"}
+  Số lịch tăng thêm: 0
